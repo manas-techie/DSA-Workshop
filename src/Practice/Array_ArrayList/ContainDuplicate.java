@@ -1,7 +1,18 @@
 package Practice.Array_ArrayList;
 
+import java.util.Arrays;
+
 public class ContainDuplicate {
     //leetcode217
-    public static void main(String[] args) {
+    // Time Complexity O(nlogn)
+    public boolean containsDuplicate(int[] nums) {
+        Arrays.sort(nums);
+        int n = nums.length;
+        for (int i = 0; i < n - 1; i++) {
+            if (nums[i] == nums[i + 1]) return true;
+        }
+
+        return false;
     }
 }
+

@@ -4,13 +4,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class DuplicateElements {
-    // This is not optimal is having time complexity of O(n^2)
+    // This is not optimal is having time complexity of O(nlogn)
     public static ArrayList<Integer> DuplicateEle(int[] arr) {
         Arrays.sort(arr); //nlogn
         ArrayList<Integer> result = new ArrayList<>();
-        for (int i = 0; i < arr.length - 1; i++) { //n time complexity //n-1 because there is condition in if i+1 if we take n , out of bound error occur.
-            if (arr[i] == arr[i + 1] && !result.contains(arr[i])) { //n time complexity
-                result.add(arr[i]);
+        for (int i = 0; i < arr.length - 1; i++) {
+            if (arr[i] == arr[i + 1]) {
+                // add only if ans array is empty or the element is not already in the array
+                if (result.isEmpty() || result.get(result.size() - 1) != arr[i]) {
+                    result.add(arr[i]);
+                }
             }
         }
         return result;
