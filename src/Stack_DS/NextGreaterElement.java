@@ -11,7 +11,7 @@ public class NextGreaterElement {
     public static ArrayList<Integer> nextLargerElement(int[] arr) {
         // code here
         int n = arr.length;
-        ArrayList<Integer> ans = new ArrayList<Integer>(n);
+        ArrayList<Integer> ans = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
             ans.add(i, 0);
         }
